@@ -1,0 +1,92 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function userCreditFieldsUnchanged() {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+        'creditBalance',
+        'creditCurrency',
+        'creditBalanceUpdatedAt',
+        'welcomeCreditsGranted',
+        'welcomeCreditsAmount',
+        'welcomeCreditsGrantedAt'
+      ]);
+    }
+
+    function userCreateHasNoCreditFields() {
+      return !request.resource.data.keys().hasAny([
+        'creditBalance',
+        'creditCurrency',
+        'creditBalanceUpdatedAt',
+        'welcomeCreditsGranted',
+        'welcomeCreditsAmount',
+        'welcomeCreditsGrantedAt'
+      ]);
+    }
+
+    match /users/{userId} {
+      allow read: if true;
+      allow create: if isOwner(userId) && userCreateHasNoCreditFields();
+      allow update: if isOwner(userId) && userCreditFieldsUnchanged();
+      allow delete: if false;
+
+      match /gallery/{mediaId} {
+        allow read: if true;
+        allow create, update, delete: if isOwner(userId);
+      }
+
+      match /payments/{paymentId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+    match /publicProfiles/{userId} {
+      allow read: if true;
+      allow create, update: if isOwner(userId);
+      allow delete: if false;
+    }
+
+    match /offers/{offerId} {
+      allow read: if true;
+      allow create, update, delete: if isSignedIn();
+    }
+
+    match /sessions/{sessionId} {
+      allow read: if isSignedIn();
+      allow create, update, delete: if isSignedIn();
+
+      match /messages/{messageId} {
+        allow read, create: if isSignedIn();
+        allow update, delete: if false;
+      }
+    }
+
+    match /creditPurchases/{purchaseId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create, update, delete: if false;
+    }
+
+    match /creditTransactions/{transactionId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create, update, delete: if false;
+    }
+
+    match /reports/{reportId} {
+      allow read: if false;
+      allow create: if isSignedIn();
+      allow update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+

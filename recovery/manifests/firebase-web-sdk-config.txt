@@ -1,0 +1,18 @@
+[2026-05-16T00:03:43.559Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[2026-05-16T00:03:43.559Z] > authorizing via signed-in user (alejandro.v.synergy@gmail.com)
+[2026-05-16T00:03:43.562Z] Checked if tokens are valid: true, expires at: 1778893276982
+[2026-05-16T00:03:43.562Z] Checked if tokens are valid: true, expires at: 1778893276982
+[2026-05-16T00:03:43.563Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/-/webApps/1:512203471020:web:fd5798afe473cd2a7b0709/config [none]
+[2026-05-16T00:03:43.937Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/-/webApps/1:512203471020:web:fd5798afe473cd2a7b0709/config 200
+[2026-05-16T00:03:43.938Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/-/webApps/1:512203471020:web:fd5798afe473cd2a7b0709/config {"projectId":"lissen-mvp","appId":"1:512203471020:web:fd5798afe473cd2a7b0709","storageBucket":"lissen-mvp.firebasestorage.app","apiKey":"AIzaSyCwvbAgP0ew48CpN35ar2S9YksVtbEpxwg","authDomain":"lissen-mvp.firebaseapp.com","messagingSenderId":"512203471020","measurementId":"G-18K1WMLZZP","projectNumber":"512203471020","version":"2"}
+{
+  "projectId": "lissen-mvp",
+  "appId": "1:512203471020:web:fd5798afe473cd2a7b0709",
+  "storageBucket": "lissen-mvp.firebasestorage.app",
+  "apiKey": "AIzaSyCwvbAgP0ew48CpN35ar2S9YksVtbEpxwg",
+  "authDomain": "lissen-mvp.firebaseapp.com",
+  "messagingSenderId": "512203471020",
+  "measurementId": "G-18K1WMLZZP",
+  "projectNumber": "512203471020",
+  "version": "2"
+}

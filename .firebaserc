@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "default": "lissen-mvp"
+  },
+  "targets": {
+    "lissen-mvp": {
+      "hosting": {
+        "app": [
+          "lissen-mvp"
+        ]
+      }
+    }
+  }
+}

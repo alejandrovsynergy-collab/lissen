@@ -1,0 +1,11 @@
+*.log
+node_modules/
+**/node_modules/
+.firebase/
+
+.env
+.env.*
+**/.env
+**/.env.*
+
+recovery/functions-source/**/.env

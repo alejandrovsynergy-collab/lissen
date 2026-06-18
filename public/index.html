@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#5b9aff" />
+  <meta name="description" content="Lissen - Conversaciones humanas con personas reales." />
+  <title>Lissen - Conversaciones que importan</title>
+  <script type="module" crossorigin src="assets/index-DALNwyza.js?v=livekit-remote-tracks-20260516"></script>
+  <script type="module" src="assets/lissen-livekit.js?v=livekit-remote-tracks-20260516"></script>
+  <script type="module" src="assets/lissen-auth-diag.js?v=auth-diag-livekit-remote-tracks-20260516"></script>
+  <link rel="stylesheet" crossorigin href="assets/index-C3q-IdbH.css?v=livekit-remote-tracks-20260516">
+  <link rel="stylesheet" href="assets/lissen-livekit.css?v=livekit-remote-tracks-20260516">
+</head>
+<body>
+  <section class="landing" id="landingPage">
+    <header class="landing-header">
+      <div class="landing-brand">
+        <div class="landing-mark">L</div>
+        <div>
+          <strong>Lissen</strong>
+          <span>Conversaciones humanas con personas reales</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="landing-main">
+      <div class="landing-copy">
+        <span class="landing-pill">Conversaciones reales, con intención</span>
+        <h1>Encuentra a alguien real con quien hablar.</h1>
+        <p>Lissen te ayuda a convertir lo que necesitas decir en una oferta clara para conectar con personas reales.</p>
+      </div>
+
+      <div class="login-panel">
+        <button class="register-entry" id="openRegisterModal" type="button">Regístrate</button>
+        <h2>Entra a Lissen</h2>
+        <p>Conecta en minutos y empieza una conversación con intención.</p>
+        <button class="login-btn primary" data-login-provider="google">Continuar con Gmail</button>
+        <button class="login-btn" id="loginWithPhone" type="button">Continuar con celular</button>
+        <button class="login-btn is-disabled" type="button" disabled>Continuar con Telegram</button>
+        <button class="login-btn is-disabled" type="button" disabled>Continuar con Apple</button>
+        <button class="login-btn is-disabled" type="button" disabled>Continuar con Facebook</button>
+        <div class="login-note is-hidden" id="loginStatus"></div>
+      </div>
+    </main>
+  </section>
+
+  <div class="auth-modal is-hidden" id="registerModal" aria-hidden="true">
+    <div class="auth-modal-backdrop" id="registerModalBackdrop"></div>
+    <section class="auth-modal-panel" role="dialog" aria-modal="true" aria-labelledby="registerTitle">
+      <button class="auth-modal-close" id="closeRegisterModal" type="button" aria-label="Cerrar registro">×</button>
+      <h2 id="registerTitle">Crea tu cuenta</h2>
+      <p>Para usar Lissen necesitas tener 18 años o más.</p>
+
+      <label class="age-confirm">
+        <input type="checkbox" id="adultConfirm" />
+        Confirmo que tengo 18 años o más.
+      </label>
+
+      <button class="login-btn primary" id="registerWithGoogle" type="button">Registrarme con Gmail</button>
+      <button class="login-btn" id="registerWithPhone" type="button">Registrarme con celular</button>
+      <button class="login-btn is-disabled" type="button" disabled>Registrarme con Telegram</button>
+      <button class="login-btn is-disabled" type="button" disabled>Registrarme con Apple</button>
+
+      <div class="auth-divider"><span>o</span></div>
+
+      <form class="email-register-form" id="emailRegisterForm">
+        <label>
+          Alias
+          <input name="alias" type="text" maxlength="48" autocomplete="name" required />
+        </label>
+        <label>
+          Fecha de nacimiento
+          <input name="birthDate" type="date" required />
+        </label>
+        <label>
+          Correo
+          <input name="email" type="email" autocomplete="email" required />
+        </label>
+        <label>
+          Contraseña
+          <input name="password" type="password" minlength="8" autocomplete="new-password" required />
+        </label>
+        <button class="login-btn primary" type="submit">Registrarme con correo</button>
+      </form>
+
+      <div class="login-note is-hidden" id="registerStatus"></div>
+    </section>
+  </div>
+
+  <div class="auth-modal is-hidden" id="phoneAuthModal" aria-hidden="true">
+    <div class="auth-modal-backdrop" id="phoneAuthModalBackdrop"></div>
+    <section class="auth-modal-panel" role="dialog" aria-modal="true" aria-labelledby="phoneAuthTitle">
+      <button class="auth-modal-close" id="closePhoneAuthModal" type="button" aria-label="Cerrar telefono">Ã—</button>
+      <h2 id="phoneAuthTitle">Entrar con celular</h2>
+      <p id="phoneAuthSubtitle">Recibiras un codigo SMS para confirmar tu numero.</p>
+
+      <div class="phone-auth-form">
+        <label>
+          Numero celular
+          <input id="phoneNumberInput" type="tel" inputmode="tel" autocomplete="tel" placeholder="+52 55 1234 5678" />
+        </label>
+        <button class="login-btn primary" id="sendPhoneCodeBtn" type="button">Enviar codigo</button>
+
+        <div class="phone-code-step is-hidden" id="phoneCodeStep">
+          <label>
+            Codigo SMS
+            <input id="phoneCodeInput" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" />
+          </label>
+          <button class="login-btn primary" id="verifyPhoneCodeBtn" type="button">Confirmar codigo</button>
+        </div>
+
+        <div id="phoneRecaptcha"></div>
+        <div class="login-note is-hidden" id="phoneAuthStatus"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="app is-hidden" id="appShell">
+    <!-- Drawer overlay (mobile) -->
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-logo">Lissen</span>
+        <button class="sidebar-collapse" id="collapseSidebar" aria-label="Replegar menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <button class="sidebar-close" id="closeSidebar" aria-label="Cerrar menu">x</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-label">General</div>
+        <div class="nav-item active" data-page="chat" title="Conversar">
+          <span class="icon" data-icon="chat"></span><span class="nav-text">Conversar</span>
+        </div>
+        <div class="nav-item" data-page="offers" title="Mis ofertas">
+          <span class="icon" data-icon="offers"></span><span class="nav-text">Mis ofertas</span>
+          <span class="badge" id="offersBadge">0</span>
+        </div>
+        <div class="nav-item" data-page="listener" title="Ofertas disponibles">
+          <span class="icon" data-icon="offers"></span><span class="nav-text">Ofertas disponibles</span>
+        </div>
+        <div class="nav-item" data-page="sessions" title="Sesiones">
+          <span class="icon" data-icon="sessions"></span><span class="nav-text">Sesiones</span>
+        </div>
+        <div class="nav-item" data-page="payments" title="Pagos">
+          <span class="icon" data-icon="payments"></span><span class="nav-text">Pagos</span>
+        </div>
+
+        <div class="nav-item nav-item-feature" data-page="host" title="Sé anfitriona">
+          <span class="icon" data-icon="money"></span>
+          <span class="nav-text">
+            <strong>Sé anfitriona</strong>
+            <small>Gana dinero conversando</small>
+          </span>
+        </div>
+
+        <div class="nav-group-label">Perfil</div>
+        <div class="nav-item" data-page="profile" title="Mi perfil">
+          <span class="icon" data-icon="profile"></span><span class="nav-text">Mi perfil</span>
+        </div>
+        <div class="nav-item" data-page="settings" title="Ajustes">
+          <span class="icon" data-icon="settings"></span><span class="nav-text">Ajustes</span>
+        </div>
+
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-row">
+          <div class="avatar">A</div>
+          <div class="user-info">
+            <div class="name">Alejandro</div>
+            <div class="status">En línea</div>
+          </div>
+        </div>
+        <button class="logout-btn" id="logoutBtn">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <!-- ===== MAIN ===== -->
+    <main class="main">
+      <!-- Chat Header -->
+      <div class="chat-header">
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
+        <div class="header-avatar">L</div>
+        <div class="header-info">
+          <div class="header-title">Lissen</div>
+          <div class="header-subtitle">En línea · Lissen</div>
+        </div>
+        <div class="header-actions">
+          <button class="session-clock-btn is-hidden" id="sessionClockBtn" type="button" aria-label="Ver tiempo de sesion">00:00</button>
+          <button class="end-session-btn is-hidden" id="endSessionBtn">Finalizar sesión</button>
+          <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">◐</button>
+          <button class="icon-btn" id="clearChatBtn" aria-label="Limpiar conversación" title="Limpiar conversación">
+            <span class="header-icon" data-icon="trash"></span>
+          </button>
+          <button class="icon-btn" aria-label="Más opciones">⋮</button>
+        </div>
+      </div>
+
+      <!-- Content area -->
+      <div id="contentArea" style="flex:1;display:flex;flex-direction:column;min-height:0;">
+        <!-- Welcome screen (shown by default) -->
+        <div class="welcome" id="welcomeScreen">
+          <div class="logo-big">L</div>
+          <h1>Lissen</h1>
+          <p>Convierte lo que necesitas hablar en una oferta clara para conectar con una persona real.</p>
+        </div>
+
+        <!-- Chat messages (hidden until first message) -->
+        <div class="chat-messages" id="chatMessages" style="display:none;"></div>
+      </div>
+
+      <!-- Chat Input -->
+      <div class="chat-input" id="chatInputArea">
+        <div class="chat-input-inner">
+          <div class="input-wrap">
+            <button class="attach-btn" aria-label="Adjuntar archivo">+</button>
+            <input type="text" id="messageInput" placeholder="Escribe un mensaje..." autocomplete="off" />
+          </div>
+          <button class="send-btn" id="sendBtn" aria-label="Enviar mensaje">➤</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="auth-modal is-hidden" id="extendSessionModal" aria-hidden="true">
+    <div class="auth-modal-backdrop" id="extendSessionModalBackdrop"></div>
+    <section class="auth-modal-panel" role="dialog" aria-modal="true" aria-labelledby="extendSessionTitle">
+      <button class="auth-modal-close" id="closeExtendSessionModal" type="button" aria-label="Cerrar extension">×</button>
+      <h2 id="extendSessionTitle">Aumentar tiempo</h2>
+      <p id="extendSessionSummary">Revisa tus creditos antes de extender la conversacion.</p>
+
+      <div class="extend-time-panel">
+        <div class="extend-stats">
+          <div>
+            <span>Creditos disponibles</span>
+            <strong id="extendCreditsAvailable">0</strong>
+          </div>
+          <div>
+            <span>Tiempo actual</span>
+            <strong id="extendCurrentDuration">0 min</strong>
+          </div>
+        </div>
+
+        <label class="minute-stepper">
+          Minutos extra
+          <div>
+            <button id="decreaseExtraMinutesBtn" type="button" aria-label="Reducir minutos">−</button>
+            <input id="extraMinutesInput" type="number" min="0" step="1" value="1" readonly />
+            <button id="increaseExtraMinutesBtn" type="button" aria-label="Aumentar minutos">+</button>
+          </div>
+        </label>
+
+        <p class="profile-note" id="extendSessionStatus"></p>
+        <button class="login-btn primary" id="confirmExtendSessionBtn" type="button">Agregar tiempo</button>
+      </div>
+    </section>
+  </div>
+
+</body>
+</html>

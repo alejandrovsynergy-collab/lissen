@@ -1,0 +1,225 @@
+{
+  "functions": [
+    {
+      "name": "onGalleryItemCreated",
+      "location": "us-central1",
+      "state": "FAILED",
+      "runtime": "nodejs22",
+      "entryPoint": "onGalleryItemCreated",
+      "trigger": "https",
+      "url": "https://us-central1-lissen-mvp.cloudfunctions.net/onGalleryItemCreated",
+      "updateTime": "2026-03-31T02:35:51.234449190Z",
+      "source": {
+        "bucket": "gcf-v2-sources-512203471020-us-central1",
+        "object": "onGalleryItemCreated/function-source.zip",
+        "generation": "1766268850773504"
+      },
+      "secrets": []
+    },
+    {
+      "name": "stripeWebhook",
+      "location": "us-central1",
+      "state": "ACTIVE",
+      "runtime": "nodejs22",
+      "entryPoint": "stripeWebhook",
+      "trigger": "https",
+      "url": "https://us-central1-lissen-mvp.cloudfunctions.net/stripeWebhook",
+      "updateTime": "2026-05-01T02:39:57.364393031Z",
+      "source": {
+        "bucket": "gcf-v2-sources-512203471020-us-central1",
+        "object": "stripeWebhook/function-source.zip",
+        "generation": "1777603155341893"
+      },
+      "secrets": [
+        {
+          "key": "STRIPE_SECRET_KEY",
+          "secret": "STRIPE_SECRET_KEY",
+          "version": "8"
+        },
+        {
+          "key": "STRIPE_WEBHOOK_SECRET",
+          "secret": "STRIPE_WEBHOOK_SECRET",
+          "version": "10"
+        }
+      ]
+    },
+    {
+      "name": "sessions_inactivityWatchdog",
+      "location": "us-central1",
+      "state": "ACTIVE",
+      "runtime": "nodejs22",
+      "entryPoint": "sessions_inactivityWatchdog",
+      "trigger": "scheduled",
+      "url": "https://us-central1-lissen-mvp.cloudfunctions.net/sessions_inactivityWatchdog",
+      "updateTime": "2026-04-24T06:34:14.484727596Z",
+      "source": {
+        "bucket": "gcf-v2-sources-512203471020-us-central1",
+        "object": "sessions_inactivityWatchdog/function-source.zip",
+        "generation": "1777012446390303"
+      },
+      "secrets": []
+    },
+    {
+      "name": "grantWelcomeCredits",
+      "location": "us-central1",
+      "state": "ACTIVE",
+      "runtime": "nodejs22",
+      "entryPoint": "grantWelcomeCredits",
+      "trigger": "callable",
+      "url": "https://us-central1-lissen-mvp.cloudfunctions.net/grantWelcomeCredits",
+      "updateTime": "2026-05-01T02:58:59.810744832Z",
+      "source": {
+        "bucket": "gcf-v2-sources-512203471020-us-central1",
+        "object": "grantWelcomeCredits/function-source.zip",
+        "generation": "1777604289386599"
+      },
+      "secrets": []
+    },
+    {
+      "name": "requestToTakeOffer",
+      "location": "us-central1",
+      "state": "ACTIVE",
+      "runtime": "nodejs22",
+      "entryPoint": "requestToTakeOffer",
+      "trigger": "callable",
+      "url": "https://us-central1-lissen-mvp.cloudfunctions.net/requestToTakeOffer",
+      "updateTime": "2026-05-01T07:17:32.254942404Z",
+      "source": {
+        "bucket": "gcf-v2-sources-512203471020-us-central1",
+        "object": "requestToTakeOffer/function-source.zip",
+        "generation": "1777619653823888"
+      },
+      "secrets": []
+    },
+    {
+      "name": "cleanupOrphanedAuthorizedOffers",
+      "location": "us-central1",
+      "state": "ACTIVE",
+      "runtime": "nodejs22",
+      "entryPoint": "cleanupOrphanedAuthorizedOffers",
+      "trigger": "scheduled",
+      "url": "https://us-central1-lissen-mvp.cloudfunctions.net/cleanupOrphanedAuthorizedOffers",
+      "updateTime": "2026-04-24T06:34:14.238726431Z",
+      "source": {
+        "bucket": "gcf-v2-sources-512203471020-us-central1",
+        "object": "cleanupOrphanedAuthorizedOffers/function-source.zip",
+        "generation": "1777012446363212"
+      },
+      "secrets": [
+        {
+          "key": "STRIPE_SECRET_KEY",
+          "secret": "STRIPE_SECRET_KEY",
+          "version": "6"
+        }
+      ]
+    },
+    {
+      "name": "createCreditCheckoutSession",
+      "location": "us-central1",
+      "state": "ACTIVE",
+      "runtime": "nodejs22",
+      "entryPoint": "createCreditCheckoutSession",
+      "trigger": "callable",
+      "url": "https://us-central1-lissen-mvp.cloudfunctions.net/createCreditCheckoutSession",
+      "updateTime": "2026-05-01T02:37:07.199627819Z",
+      "source": {
+        "bucket": "gcf-v2-sources-512203471020-us-central1",
+        "object": "createCreditCheckoutSession/function-source.zip",
+        "generation": "1777602969945242"
+      },
+      "secrets": [
+        {
+          "key": "STRIPE_SECRET_KEY",
+          "secret": "STRIPE_SECRET_KEY",
+          "version": "8"
+        }
+      ]
+    },
+    {
+      "name": "chargeCreditsWhenSessionCompletes",
+      "location": "us-central1",
+      "state": "ACTIVE",
+      "runtime": "nodejs22",
+      "entryPoint": "chargeCreditsWhenSessionCompletes",
+      "trigger": "google.cloud.firestore.document.v1.updated",
+      "url": "https://us-central1-lissen-mvp.cloudfunctions.net/chargeCreditsWhenSessionCompletes",
+      "updateTime": "2026-05-01T08:01:31.765181160Z",
+      "source": {
+        "bucket": "gcf-v2-sources-512203471020-us-central1",
+        "object": "chargeCreditsWhenSessionCompletes/function-source.zip",
+        "generation": "1777622436247600"
+      },
+      "secrets": []
+    },
+    {
+      "name": "extendSessionDuration",
+      "location": "us-central1",
+      "state": "ACTIVE",
+      "runtime": "nodejs22",
+      "entryPoint": "extendSessionDuration",
+      "trigger": "callable",
+      "url": "https://us-central1-lissen-mvp.cloudfunctions.net/extendSessionDuration",
+      "updateTime": "2026-05-01T07:07:20.415807041Z",
+      "source": {
+        "bucket": "gcf-v2-sources-512203471020-us-central1",
+        "object": "extendSessionDuration/function-source.zip",
+        "generation": "1777619162076088"
+      },
+      "secrets": []
+    },
+    {
+      "name": "purgeDeletedAccounts",
+      "location": "us-central1",
+      "state": "ACTIVE",
+      "runtime": "nodejs22",
+      "entryPoint": "purgeDeletedAccounts",
+      "trigger": "scheduled",
+      "url": "https://us-central1-lissen-mvp.cloudfunctions.net/purgeDeletedAccounts",
+      "updateTime": "2026-04-24T06:34:13.406324863Z",
+      "source": {
+        "bucket": "gcf-v2-sources-512203471020-us-central1",
+        "object": "purgeDeletedAccounts/function-source.zip",
+        "generation": "1777012446341683"
+      },
+      "secrets": []
+    },
+    {
+      "name": "cleanupExpiredOffers",
+      "location": "us-central1",
+      "state": "ACTIVE",
+      "runtime": "nodejs22",
+      "entryPoint": "cleanupExpiredOffers",
+      "trigger": "scheduled",
+      "url": "https://us-central1-lissen-mvp.cloudfunctions.net/cleanupExpiredOffers",
+      "updateTime": "2026-04-24T06:34:14.177687045Z",
+      "source": {
+        "bucket": "gcf-v2-sources-512203471020-us-central1",
+        "object": "cleanupExpiredOffers/function-source.zip",
+        "generation": "1777012446344529"
+      },
+      "secrets": [
+        {
+          "key": "STRIPE_SECRET_KEY",
+          "secret": "STRIPE_SECRET_KEY",
+          "version": "2"
+        }
+      ]
+    },
+    {
+      "name": "finishSessionAndChargeCredits",
+      "location": "us-central1",
+      "state": "ACTIVE",
+      "runtime": "nodejs22",
+      "entryPoint": "finishSessionAndChargeCredits",
+      "trigger": "callable",
+      "url": "https://us-central1-lissen-mvp.cloudfunctions.net/finishSessionAndChargeCredits",
+      "updateTime": "2026-05-01T08:01:32.452787190Z",
+      "source": {
+        "bucket": "gcf-v2-sources-512203471020-us-central1",
+        "object": "finishSessionAndChargeCredits/function-source.zip",
+        "generation": "1777622484394459"
+      },
+      "secrets": []
+    }
+  ]
+}

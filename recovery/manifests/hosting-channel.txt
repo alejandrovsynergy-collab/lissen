@@ -1,0 +1,23 @@
+[2026-05-16T00:04:41.892Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[2026-05-16T00:04:41.893Z] > authorizing via signed-in user (alejandro.v.synergy@gmail.com)
+[2026-05-16T00:04:41.893Z] [iam] checking project lissen-mvp for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[2026-05-16T00:04:41.894Z] Checked if tokens are valid: true, expires at: 1778893276982
+[2026-05-16T00:04:41.894Z] Checked if tokens are valid: true, expires at: 1778893276982
+[2026-05-16T00:04:41.895Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/lissen-mvp:testIamPermissions [none]
+[2026-05-16T00:04:41.895Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/lissen-mvp:testIamPermissions  x-goog-user-project=lissen-mvp
+[2026-05-16T00:04:41.895Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/lissen-mvp:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[2026-05-16T00:04:42.223Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/lissen-mvp:testIamPermissions 200
+[2026-05-16T00:04:42.223Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/lissen-mvp:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[2026-05-16T00:04:42.224Z] Checked if tokens are valid: true, expires at: 1778893276982
+[2026-05-16T00:04:42.225Z] Checked if tokens are valid: true, expires at: 1778893276982
+[2026-05-16T00:04:42.225Z] >>> [apiv2][query] GET https://firebasehosting.googleapis.com/v1beta1/projects/lissen-mvp/sites/lissen-mvp/channels pageToken=&pageSize=10
+[2026-05-16T00:04:42.708Z] <<< [apiv2][status] GET https://firebasehosting.googleapis.com/v1beta1/projects/lissen-mvp/sites/lissen-mvp/channels 200
+[2026-05-16T00:04:42.708Z] <<< [apiv2][body] GET https://firebasehosting.googleapis.com/v1beta1/projects/lissen-mvp/sites/lissen-mvp/channels {"channels":[{"name":"projects/lissen-mvp/sites/lissen-mvp/channels/live","url":"https://lissen-mvp.web.app","release":{"name":"projects/lissen-mvp/sites/lissen-mvp/channels/live/releases/1778425110980000","version":{"name":"projects/lissen-mvp/sites/lissen-mvp/versions/691d714b5df3b50e","status":"FINALIZED","config":{"rewrites":[{"glob":"**","path":"/index.html"}]},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-05-10T14:58:28.023303Z","createUser":{"email":"alejandro.v.synergy@gmail.com"},"finalizeTime":"2026-05-10T14:58:30.908075Z","finalizeUser":{"email":"alejandro.v.synergy@gmail.com"},"fileCount":"5","versionBytes":"150733"},"type":"DEPLOY","releaseTime":"2026-05-10T14:58:30.980Z","releaseUser":{"email":"alejandro.v.synergy@gmail.com"}},"createTime":"2025-11-28T23:34:50.013929370Z","updateTime":"2026-05-10T14:58:30.980Z","retainedReleaseCount":2147483647}]}
+
+Channels for site lissen-mvp
+
+┌────────────┬─────────────────────┬────────────────────────────┬─────────────┐
+│ Channel ID │ Last Release Time   │ URL                        │ Expire Time │
+├────────────┼─────────────────────┼────────────────────────────┼─────────────┤
+│ live       │ 2026-05-10 08:58:30 │ https://lissen-mvp.web.app │ never       │
+└────────────┴─────────────────────┴────────────────────────────┴─────────────┘

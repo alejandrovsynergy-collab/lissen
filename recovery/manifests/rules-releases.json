@@ -1,0 +1,16 @@
+{
+  "releases": [
+    {
+      "name": "projects/lissen-mvp/releases/cloud.firestore",
+      "rulesetName": "projects/lissen-mvp/rulesets/ab923ef2-2108-4f78-aab4-854b0498893c",
+      "createTime": "2025-11-29T01:47:28.312251Z",
+      "updateTime": "2026-05-01T02:58:08.986226Z"
+    },
+    {
+      "name": "projects/lissen-mvp/releases/firebase.storage/lissen-mvp.firebasestorage.app",
+      "rulesetName": "projects/lissen-mvp/rulesets/09d14282-7a40-4e70-81f0-52ff764e7c6f",
+      "createTime": "2025-12-04T21:33:37.825646Z",
+      "updateTime": "2025-12-30T17:26:13.641413Z"
+    }
+  ]
+}
